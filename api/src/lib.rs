@@ -5,6 +5,7 @@ use rocket::{Build, Rocket};
 use rocket_cors::AllowedOrigins;
 
 pub mod db;
+pub mod logger;
 pub mod model;
 pub mod mork_api;
 pub mod routes;
@@ -15,7 +16,7 @@ pub const MIGRATIONS: EmbeddedMigrations = embed_migrations!("migrations");
 pub fn rocket() -> Rocket<Build> {
     // TODO: move hardcoded allowed origins to database,
     // or get backend and frontend hosted under same domain
-
+    logger::init_logger();
     dotenv::dotenv().ok();
 
     let mut connection = db::establish_connection();
